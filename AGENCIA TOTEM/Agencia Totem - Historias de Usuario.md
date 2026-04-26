@@ -123,6 +123,17 @@ Este documento presenta un desglose granular de las Historias de Usuario, diseñ
   - Lógica que compare `fecha_vencimiento` vs `fecha_actual`.
   - Visualización de alerta roja (< 3 meses) o amarilla (< 6 meses) en la lista de pasajeros.
 
+### US-21: Carga de Foto de Pasaporte de Pasajeros
+
+**Como** agente,
+**Quiero** poder cargar y visualizar específicamente la foto de la página principal del pasaporte de los pasajeros,
+**Para** verificar que los datos ingresados sean correctos y facilitar la adjunción en reservas internacionales.
+
+- **Criterios de Aceptación:**
+  - Opción específica para cargar la "Foto del Pasaporte".
+  - Previsualización clara de la imagen cargada para validación de datos.
+  - Almacenamiento seguro en el bucket R2 y vinculación al pasajero.
+
 ---
 
 ## Épica 2: Gestión de Cotizaciones (Ventas)
@@ -187,6 +198,17 @@ Este documento presenta un desglose granular de las Historias de Usuario, diseñ
 - **Criterios de Aceptación:**
   - Selector de estado visible.
   - Restricción: No se puede editar una cotización "Ganada".
+
+### US-22: Historial de Variaciones de Precios en Cotizaciones
+
+**Como** agente,
+**Quiero** poder ver un historial de las variaciones de precios al recotizar un viaje a un cliente,
+**Para** saber la diferencia (en monto o porcentaje) respecto al presupuesto enviado anteriormente y gestionar mejor la venta.
+
+- **Criterios de Aceptación:**
+  - Al modificar una cotización (ej. de Borrador a Enviada, o viceversa), guardar un registro histórico del precio anterior.
+  - Mostrar visualmente la diferencia de precios (aumento o disminución) en monto y/o porcentaje en la interfaz de la cotización.
+  - Permitir consultar el historial de montos presupuestados.
 
 ---
 
@@ -265,6 +287,51 @@ Este documento presenta un desglose granular de las Historias de Usuario, diseñ
 - **Criterios de Aceptación:**
   - Lista filtrada por `tipo = egreso` y `estado = pendiente`.
   - Orden ascendente por `fecha_vencimiento`.
+
+### US-23.1: Vista General de Flujo de Caja (Tablero de Cash Flow)
+
+**Como** administrativo,
+**Quiero** ver una pantalla dedicada al Cash Flow con una tabla que muestre entradas, salidas y el concepto de cada movimiento,
+**Para** tener un panorama claro y rápido del estado general de la caja de la empresa (debe, haber y saldo).
+
+- **Criterios de Aceptación:**
+  - Nueva sección/página "Cash Flow" independiente de los expedientes.
+  - Tabla principal con columnas: Fecha, Concepto, Categoría, Ingreso (Haber), Egreso (Debe), Saldo y Acciones.
+  - Mostrar un resumen numérico superior con: Total Ingresos, Total Egresos y Saldo Actual del mes en curso.
+
+### US-23.2: Registro Manual de Movimientos de Caja
+
+**Como** administrativo,
+**Quiero** un formulario para registrar manualmente movimientos diarios que no están ligados a expedientes (ej. sueldos, comisiones, tarjeta de la agencia),
+**Para** mantener actualizada la caja con todos los gastos y entradas operativos.
+
+- **Criterios de Aceptación:**
+  - Botón "Nuevo Movimiento" que abre un modal o formulario.
+  - Campos obligatorios: Tipo (Ingreso/Egreso), Concepto/Nombre, Monto, Fecha.
+  - Campo opcional: Descripción detallada.
+  - Al guardar, el movimiento debe impactar automáticamente en el saldo de la Vista General.
+
+### US-23.3: Gestión de Comprobantes en Movimientos
+
+**Como** administrativo,
+**Quiero** poder subir una imagen o PDF de un recibo o ticket al momento de registrar un movimiento,
+**Para** respaldar el gasto o ingreso y tener la documentación centralizada.
+
+- **Criterios de Aceptación:**
+  - En el formulario de "Nuevo Movimiento", incluir un área para arrastrar/subir un archivo (upload).
+  - Almacenamiento seguro del comprobante (integración con Cloudflare R2).
+  - En la tabla de la vista general, mostrar un ícono (link) si el movimiento tiene un comprobante adjunto, permitiendo visualizarlo o descargarlo.
+
+### US-23.4: Categorización y Filtros de Cash Flow
+
+**Como** administrativo,
+**Quiero** poder asignar categorías a los movimientos y filtrarlos por fecha o tipo,
+**Para** poder comparar gastos (ej. comisiones vs sueldos) y analizar meses anteriores de forma detallada.
+
+- **Criterios de Aceptación:**
+  - Menú desplegable para seleccionar o crear una categoría al registrar un movimiento.
+  - Selector de rango de fechas en la pantalla de Cash Flow para ver movimientos y calcular el saldo de meses anteriores.
+  - Filtros rápidos para listar solo "Ingresos" o solo "Egresos" en la tabla.
 
 ---
 
